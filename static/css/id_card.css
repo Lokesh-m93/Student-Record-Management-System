@@ -1,0 +1,290 @@
+/* 
+   Digital Student ID Card & Print Stylesheet
+*/
+
+.id-card-stage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem 1rem;
+  perspective: 1000px;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+/* ID Card Container */
+.id-card-wrapper {
+  width: 340px;
+  min-height: 520px;
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  color: #1e293b;
+  font-family: 'Inter', sans-serif;
+  border: 1px solid #e2e8f0;
+}
+
+/* Card Header Banner */
+.id-card-header {
+  background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+  color: #ffffff;
+  padding: 1.25rem 1rem 1rem;
+  text-align: center;
+  position: relative;
+}
+
+.id-card-header::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background: #ffffff;
+  clip-path: polygon(0 100%, 100% 100%, 100% 0, 0 100%);
+}
+
+.id-school-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.id-school-emblem {
+  width: 32px;
+  height: 32px;
+  background: #ffffff;
+  color: #1e3a8a;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.id-school-title {
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.id-school-sub {
+  font-size: 0.65rem;
+  color: #bfdbfe;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Photo Section */
+.id-photo-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 0.75rem;
+  position: relative;
+}
+
+.id-photo-frame {
+  width: 110px;
+  height: 110px;
+  border-radius: 14px;
+  border: 4px solid #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  background: #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.id-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.id-student-name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-top: 0.6rem;
+  text-align: center;
+}
+
+.id-badge-role {
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: #eff6ff;
+  color: #2563eb;
+  padding: 0.2rem 0.65rem;
+  border-radius: 9999px;
+  margin-top: 0.2rem;
+  border: 1px solid #dbeafe;
+}
+
+/* ID Information Grid */
+.id-details-list {
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  flex: 1;
+}
+
+.id-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.825rem;
+  border-bottom: 1px dashed #f1f5f9;
+  padding-bottom: 0.35rem;
+}
+
+.id-label {
+  color: #64748b;
+  font-weight: 500;
+}
+
+.id-val {
+  color: #0f172a;
+  font-weight: 600;
+}
+
+/* ID Card Footer with Barcode */
+.id-card-footer {
+  padding: 0.75rem 1.25rem 1rem;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.id-barcode-mock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.barcode-lines {
+  height: 28px;
+  display: flex;
+  gap: 2px;
+  align-items: flex-end;
+}
+
+.barcode-bar {
+  background: #0f172a;
+  height: 100%;
+}
+
+.barcode-num {
+  font-family: 'Courier New', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: #475569;
+}
+
+.id-signature-box {
+  text-align: center;
+}
+
+.id-sig-line {
+  font-family: 'Brush Script MT', 'Dancing Script', cursive, sans-serif;
+  font-size: 1.1rem;
+  color: #1e3a8a;
+  line-height: 1;
+}
+
+.id-sig-label {
+  font-size: 0.65rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+  border-top: 1px solid #cbd5e1;
+  padding-top: 2px;
+  margin-top: 2px;
+}
+
+/* Back of Card */
+.id-card-back {
+  background: #ffffff;
+}
+
+.id-back-content {
+  padding: 1.5rem 1.25rem;
+  font-size: 0.775rem;
+  color: #475569;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex: 1;
+}
+
+.id-back-terms {
+  list-style-type: square;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  line-height: 1.4;
+}
+
+.id-qr-box {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem;
+  background: #f8fafc;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+.qr-placeholder {
+  width: 50px;
+  height: 50px;
+  background: #0f172a;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: bold;
+}
+
+/* Print Specific Rules */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .sidebar, .top-navbar, .theme-toggle-btn, .btn, .no-print, .messages-container {
+    display: none !important;
+  }
+  .id-card-stage, .id-card-stage * {
+    visibility: visible;
+  }
+  .id-card-stage {
+    position: absolute;
+    left: 0;
+    top: 0;
+    padding: 0;
+    gap: 1.5cm;
+    display: flex !important;
+  }
+  .id-card-wrapper {
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+    page-break-inside: avoid;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

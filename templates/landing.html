@@ -1,0 +1,153 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}EduTrack | Modern Student Record Management Portal{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-badge-pill">
+        <span>✨ Next-Generation Academic ERP</span>
+      </div>
+      <h1 class="hero-title">Intelligent Student Record & Fee Management</h1>
+      <p class="hero-subtitle">
+        Streamline student admissions, digital ID generation, fee invoicing, and classroom directories with a unified, high-performance platform.
+      </p>
+      <div class="hero-buttons">
+        {% if user.is_authenticated %}
+          <a href="{% url 'dashboard' %}" class="btn btn-primary btn-lg">Go to Dashboard →</a>
+          <a href="{% url 'student_list' %}" class="btn btn-secondary btn-lg">Browse Directory</a>
+        {% else %}
+          <a href="{% url 'login' %}" class="btn btn-primary btn-lg">Login to Portal →</a>
+          <a href="{% url 'register' %}" class="btn btn-secondary btn-lg">Register Account</a>
+        {% endif %}
+      </div>
+    </div>
+
+    <div>
+      <div class="hero-stat-box">
+        <img src="{% static 'images/hero_illustration.svg' %}" alt="Portal Preview" style="width: 100%; border-radius: 12px;">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Live Metric Highlights -->
+<div style="margin-top: -2.5rem; position: relative; z-index: 10; padding: 0 1rem;">
+  <div class="metrics-grid">
+    <div class="stat-card">
+      <div class="stat-icon-wrapper stat-icon-blue">👨‍🎓</div>
+      <div class="stat-content">
+        <div class="stat-label">Enrolled Students</div>
+        <div class="stat-value">{{ total_students }}</div>
+        <div class="stat-trend trend-up">● Active Academic Session</div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon-wrapper stat-icon-green">🏫</div>
+      <div class="stat-content">
+        <div class="stat-label">Academic Divisions</div>
+        <div class="stat-value">{{ total_classes }}</div>
+        <div class="stat-trend trend-up">● Fully Staffed & Scheduled</div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon-wrapper stat-icon-amber">💰</div>
+      <div class="stat-content">
+        <div class="stat-label">Fee Revenue Collected</div>
+        <div class="stat-value">₹{{ total_revenue|floatformat:2 }}</div>
+        <div class="stat-trend trend-up">● Verified Transactions</div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon-wrapper stat-icon-purple">🪪</div>
+      <div class="stat-content">
+        <div class="stat-label">Digital ID Cards</div>
+        <div class="stat-value">Instant</div>
+        <div class="stat-trend trend-up">● Barcode & Print Ready</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Features Section -->
+<div style="text-align: center; margin-top: 4rem; margin-bottom: 2rem;">
+  <h2>Powerful Features for School Administration</h2>
+  <p style="max-width: 600px; margin: 0.5rem auto;">Everything you need to manage student lifecycles, fee billing, and class allocations seamlessly.</p>
+</div>
+
+<div class="features-grid">
+  <div class="feature-item-card">
+    <div class="feature-icon-circle">📋</div>
+    <h3>Comprehensive Student Profiles</h3>
+    <p>Store full personal records, roll numbers, blood groups, date of birth, and student photo uploads in one searchable place.</p>
+  </div>
+
+  <div class="feature-item-card">
+    <div class="feature-icon-circle">🪪</div>
+    <h3>Digital Student ID Cards</h3>
+    <p>Generate high-resolution printable ID badges complete with photo, barcodes, QR verification, and emergency guardian info.</p>
+  </div>
+
+  <div class="feature-item-card">
+    <div class="feature-icon-circle">💳</div>
+    <h3>Fees & Invoicing System</h3>
+    <p>Automate tuition, transport, lab fees, and instant receipts with real-time status tracking (Paid, Partial, Overdue).</p>
+  </div>
+
+  <div class="feature-item-card">
+    <div class="feature-icon-circle">🏫</div>
+    <h3>Class & Grade Management</h3>
+    <p>Organize classrooms, sections, room capacities, assigned class teachers, and drill down into individual student rosters.</p>
+  </div>
+
+  <div class="feature-item-card">
+    <div class="feature-icon-circle">📍</div>
+    <h3>Address & Guardian Registry</h3>
+    <p>Structured address management (Street, City, State, PIN) paired with emergency parent contact and relationship details.</p>
+  </div>
+
+  <div class="feature-item-card">
+    <div class="feature-icon-circle">⚡</div>
+    <h3>Instant Search & CSV Exports</h3>
+    <p>Filter records instantly by class, payment status, or gender, and export entire datasets to CSV in a single click.</p>
+  </div>
+</div>
+
+<!-- Quick Demo Login Launcher -->
+<div class="card" style="background: linear-gradient(135deg, #1e293b, #0f172a); color: #fff; border: 1px solid #334155; margin-bottom: 3rem; padding: 2.5rem; text-align: center;">
+  <h2 style="color: #fff; margin-bottom: 0.5rem;">Explore Instant Demo Portals</h2>
+  <p style="color: #94a3b8; max-width: 600px; margin: 0 auto 1.5rem;">Experience the complete system with pre-configured role profiles in one click.</p>
+  
+  <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+    <form action="{% url 'login' %}" method="post" style="display: inline;">
+      {% csrf_token %}
+      <input type="hidden" name="demo_role" value="admin">
+      <button type="submit" class="btn btn-primary btn-lg" style="box-shadow: 0 4px 14px rgba(59, 130, 246, 0.4);">
+        🛡️ Login as Administrator
+      </button>
+    </form>
+
+    <form action="{% url 'login' %}" method="post" style="display: inline;">
+      {% csrf_token %}
+      <input type="hidden" name="demo_role" value="teacher">
+      <button type="submit" class="btn btn-secondary btn-lg" style="background: #334155; color: #fff; border-color: #475569;">
+        👩‍🏫 Login as Faculty
+      </button>
+    </form>
+
+    <form action="{% url 'login' %}" method="post" style="display: inline;">
+      {% csrf_token %}
+      <input type="hidden" name="demo_role" value="student">
+      <button type="submit" class="btn btn-secondary btn-lg" style="background: #334155; color: #fff; border-color: #475569;">
+        👨‍🎓 Login as Student
+      </button>
+    </form>
+  </div>
+</div>
+{% endblock %}

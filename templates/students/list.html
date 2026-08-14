@@ -1,0 +1,220 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Students Directory | EduTrack{% endblock %}
+{% block page_title %}Students Directory & Records{% endblock %}
+
+{% block content %}
+<!-- Search & Filter Toolbar -->
+<div class="card" style="margin-bottom: 1.5rem; padding: 1.25rem;">
+  <form method="get" class="toolbar-container" style="margin-bottom: 0;">
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" name="q" value="{{ query }}" class="form-control" placeholder="Search by name, ID, roll no, city, phone...">
+    </div>
+
+    <div class="filter-group">
+      <select name="classroom" class="form-select" style="width: auto;" onchange="this.form.submit()">
+        <option value="">All Classes / Grades</option>
+        {% for c in classrooms %}
+          <option value="{{ c.id }}" {% if class_filter == c.id|stringformat:"s" %}selected{% endif %}>{{ c.name }}</option>
+        {% endfor %}
+      </select>
+
+      <select name="fee_status" class="form-select" style="width: auto;" onchange="this.form.submit()">
+        <option value="">All Fee Statuses</option>
+        <option value="Paid" {% if fee_filter == 'Paid' %}selected{% endif %}>✓ Paid</option>
+        <option value="Partial" {% if fee_filter == 'Partial' %}selected{% endif %}>◐ Partial</option>
+        <option value="Pending" {% if fee_filter == 'Pending' %}selected{% endif %}>⏳ Pending</option>
+        <option value="Overdue" {% if fee_filter == 'Overdue' %}selected{% endif %}>⚠ Overdue</option>
+      </select>
+
+      <select name="gender" class="form-select" style="width: auto;" onchange="this.form.submit()">
+        <option value="">All Genders</option>
+        <option value="Male" {% if gender_filter == 'Male' %}selected{% endif %}>Male</option>
+        <option value="Female" {% if gender_filter == 'Female' %}selected{% endif %}>Female</option>
+        <option value="Other" {% if gender_filter == 'Other' %}selected{% endif %}>Other</option>
+      </select>
+
+      <button type="submit" class="btn btn-primary btn-sm">Filter</button>
+      
+      {% if query or class_filter or fee_filter or gender_filter %}
+        <a href="{% url 'student_list' %}" class="btn btn-outline btn-sm" title="Clear Filters">Reset</a>
+      {% endif %}
+    </div>
+
+    <div style="display: flex; gap: 0.5rem; align-items: center;">
+      <!-- View mode toggle -->
+      <a href="?{% if query %}q={{ query }}&{% endif %}{% if class_filter %}classroom={{ class_filter }}&{% endif %}{% if fee_filter %}fee_status={{ fee_filter }}&{% endif %}view=table" class="btn btn-sm {% if view_mode == 'table' %}btn-primary{% else %}btn-outline{% endif %}" title="Table View">☰ Table</a>
+      <a href="?{% if query %}q={{ query }}&{% endif %}{% if class_filter %}classroom={{ class_filter }}&{% endif %}{% if fee_filter %}fee_status={{ fee_filter }}&{% endif %}view=grid" class="btn btn-sm {% if view_mode == 'grid' %}btn-primary{% else %}btn-outline{% endif %}" title="Grid Cards View">▦ Cards</a>
+      <a href="{% url 'export_students_csv' %}" class="btn btn-outline btn-sm" title="Export to CSV">📥 Export CSV</a>
+    </div>
+  </form>
+</div>
+
+<!-- Header stats count -->
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+  <div style="font-size: 0.9rem; color: var(--text-secondary);">
+    Showing <strong>{{ students|length }}</strong> of <strong>{{ total_count }}</strong> registered student records
+  </div>
+  <a href="{% url 'student_create' %}" class="btn btn-primary btn-sm">+ Enroll New Student</a>
+</div>
+
+{% if view_mode == 'grid' %}
+  <!-- Grid View Cards -->
+  <div class="student-cards-grid">
+    {% for s in students %}
+    <div class="student-item-card">
+      <span class="badge {% if s.overall_fee_status == 'Paid' %}badge-paid{% elif s.overall_fee_status == 'Partial' %}badge-partial{% elif s.overall_fee_status == 'Overdue' %}badge-overdue{% else %}badge-pending{% endif %}" style="position: absolute; top: 1rem; right: 1rem;">
+        {{ s.overall_fee_status }}
+      </span>
+
+      {% if s.photo %}
+        <img src="{{ s.photo.url }}" alt="{{ s.full_name }}" class="student-card-avatar">
+      {% else %}
+        <img src="{% if s.gender == 'Female' %}{% static 'images/student_avatar_female.svg' %}{% else %}{% static 'images/student_avatar_male.svg' %}{% endif %}" alt="{{ s.full_name }}" class="student-card-avatar">
+      {% endif %}
+
+      <h3 style="font-size: 1.15rem; margin-bottom: 0.2rem;">{{ s.full_name }}</h3>
+      <div style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.75rem;">{{ s.student_id }} • Roll #{{ s.roll_number }}</div>
+
+      <div style="width: 100%; border-top: 1px solid var(--border-light); padding-top: 0.75rem; font-size: 0.825rem; display: flex; flex-direction: column; gap: 0.35rem; text-align: left; margin-bottom: 1rem;">
+        <div style="display: flex; justify-content: space-between;">
+          <span style="color: var(--text-muted);">Class:</span>
+          <strong>{{ s.classroom.name|default:"Unassigned" }}</strong>
+        </div>
+        <div style="display: flex; justify-content: space-between;">
+          <span style="color: var(--text-muted);">City:</span>
+          <span>{{ s.city }}</span>
+        </div>
+        <div style="display: flex; justify-content: space-between;">
+          <span style="color: var(--text-muted);">Phone:</span>
+          <span>{{ s.phone|default:"-" }}</span>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 0.5rem; width: 100%;">
+        <a href="{% url 'student_detail' s.pk %}" class="btn btn-primary btn-sm" style="flex: 1;">View Profile</a>
+        <a href="{% url 'student_id_card' s.pk %}" class="btn btn-outline btn-sm" title="ID Badge">🪪</a>
+      </div>
+    </div>
+    {% empty %}
+    <div style="grid-column: 1 / -1; text-align: center; padding: 3rem; background: var(--bg-card); border-radius: var(--radius-lg); border: 1px solid var(--border-color);">
+      <p style="font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1rem;">No student records found matching your filters.</p>
+      <a href="{% url 'student_create' %}" class="btn btn-primary">Enroll a New Student</a>
+    </div>
+    {% endfor %}
+  </div>
+
+{% else %}
+  <!-- Table View -->
+  <div class="card" style="padding: 0; overflow: hidden;">
+    <div class="table-responsive">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Student Profile</th>
+            <th>Class / Roll</th>
+            <th>Personal Details</th>
+            <th>Address / City</th>
+            <th>Guardian Contact</th>
+            <th>Fee Status</th>
+            <th style="text-align: right;">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for s in students %}
+          <tr>
+            <td>
+              <div class="student-info-cell">
+                {% if s.photo %}
+                  <img src="{{ s.photo.url }}" alt="{{ s.full_name }}" class="student-avatar">
+                {% else %}
+                  <img src="{% if s.gender == 'Female' %}{% static 'images/student_avatar_female.svg' %}{% else %}{% static 'images/student_avatar_male.svg' %}{% endif %}" alt="{{ s.full_name }}" class="student-avatar">
+                {% endif %}
+                <div>
+                  <a href="{% url 'student_detail' s.pk %}" style="font-weight: 600; color: var(--text-primary);">
+                    {{ s.full_name }}
+                  </a>
+                  <div class="student-id-sub">{{ s.student_id }}</div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <strong>{{ s.classroom.name|default:"Unassigned" }}</strong>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">Roll No: {{ s.roll_number }}</div>
+            </td>
+            <td>
+              <div>{{ s.gender }} • Age {{ s.age }}</div>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">Blood: <strong>{{ s.blood_group }}</strong></div>
+            </td>
+            <td>
+              <div style="max-width: 180px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="{{ s.full_address }}">
+                {{ s.street_address }}
+              </div>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">{{ s.city }}, {{ s.state }}</div>
+            </td>
+            <td>
+              <div>{{ s.guardian_name }} ({{ s.guardian_relation }})</div>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">📞 {{ s.guardian_phone }}</div>
+            </td>
+            <td>
+              {% if s.overall_fee_status == 'Paid' %}
+                <span class="badge badge-paid">✓ Paid</span>
+              {% elif s.overall_fee_status == 'Partial' %}
+                <span class="badge badge-partial">◐ Partial</span>
+              {% elif s.overall_fee_status == 'Overdue' %}
+                <span class="badge badge-overdue">⚠ Overdue</span>
+              {% else %}
+                <span class="badge badge-pending">⏳ Pending</span>
+              {% endif %}
+            </td>
+            <td style="text-align: right;">
+              <div style="display: inline-flex; gap: 0.35rem;">
+                <a href="{% url 'student_detail' s.pk %}" class="btn btn-outline btn-sm" title="View Full Details">👁️</a>
+                <a href="{% url 'student_id_card' s.pk %}" class="btn btn-outline btn-sm" title="Print ID Card">🪪</a>
+                <a href="{% url 'student_edit' s.pk %}" class="btn btn-outline btn-sm" title="Edit Student">✏️</a>
+                <a href="{% url 'student_delete' s.pk %}" class="btn btn-outline btn-sm" title="Delete Student" style="color: var(--danger);">🗑️</a>
+              </div>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="7" style="text-align: center; padding: 3rem; color: var(--text-muted);">
+              No student records found matching your search.
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endif %}
+
+<!-- Pagination -->
+{% if page_obj.has_other_pages %}
+<div class="pagination-wrapper">
+  <div style="font-size: 0.85rem; color: var(--text-secondary);">
+    Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+  </div>
+  <div class="pagination-pages">
+    {% if page_obj.has_previous %}
+      <a href="?page={{ page_obj.previous_page_number }}{% if query %}&q={{ query }}{% endif %}{% if class_filter %}&classroom={{ class_filter }}{% endif %}{% if fee_filter %}&fee_status={{ fee_filter }}{% endif %}{% if view_mode %}&view={{ view_mode }}{% endif %}" class="page-btn">« Prev</a>
+    {% endif %}
+
+    {% for num in page_obj.paginator.page_range %}
+      {% if page_obj.number == num %}
+        <span class="page-btn active">{{ num }}</span>
+      {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+        <a href="?page={{ num }}{% if query %}&q={{ query }}{% endif %}{% if class_filter %}&classroom={{ class_filter }}{% endif %}{% if fee_filter %}&fee_status={{ fee_filter }}{% endif %}{% if view_mode %}&view={{ view_mode }}{% endif %}" class="page-btn">{{ num }}</a>
+      {% endif %}
+    {% endfor %}
+
+    {% if page_obj.has_next %}
+      <a href="?page={{ page_obj.next_page_number }}{% if query %}&q={{ query }}{% endif %}{% if class_filter %}&classroom={{ class_filter }}{% endif %}{% if fee_filter %}&fee_status={{ fee_filter }}{% endif %}{% if view_mode %}&view={{ view_mode }}{% endif %}" class="page-btn">Next »</a>
+    {% endif %}
+  </div>
+</div>
+{% endif %}
+
+{% endblock %}

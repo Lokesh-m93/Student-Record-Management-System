@@ -1,0 +1,229 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Fees & Billing Management | EduTrack{% endblock %}
+{% block page_title %}Fees & Billing Management{% endblock %}
+
+{% block content %}
+<!-- Top Metrics -->
+<div class="metrics-grid">
+  <div class="stat-card">
+    <div class="stat-icon-wrapper stat-icon-blue">💳</div>
+    <div class="stat-content">
+      <div class="stat-label">Total Invoiced</div>
+      <div class="stat-value">₹{{ total_invoiced|floatformat:2 }}</div>
+      <div class="stat-trend trend-up">● All Assigned Fees</div>
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon-wrapper stat-icon-green">✓</div>
+    <div class="stat-content">
+      <div class="stat-label">Total Collected</div>
+      <div class="stat-value">₹{{ total_collected|floatformat:2 }}</div>
+      <div class="stat-trend trend-up">● {{ paid_count }} Full Clearances</div>
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon-wrapper stat-icon-amber">⏳</div>
+    <div class="stat-content">
+      <div class="stat-label">Outstanding Balance</div>
+      <div class="stat-value">₹{{ total_balance|floatformat:2 }}</div>
+      <div class="stat-trend trend-warn">● Pending Realization</div>
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon-wrapper stat-icon-rose">⚠</div>
+    <div class="stat-content">
+      <div class="stat-label">Overdue Invoices</div>
+      <div class="stat-value">{{ overdue_count }}</div>
+      <div class="stat-trend trend-danger">● Action Required</div>
+    </div>
+  </div>
+</div>
+
+<!-- Toolbar -->
+<div class="card" style="margin-bottom: 1.5rem; padding: 1.25rem;">
+  <form method="get" class="toolbar-container" style="margin-bottom: 0;">
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" name="q" value="{{ search_q }}" class="form-control" placeholder="Search by invoice no, student name, ID...">
+    </div>
+
+    <div class="filter-group">
+      <select name="status" class="form-select" style="width: auto;" onchange="this.form.submit()">
+        <option value="">All Payment Statuses</option>
+        <option value="Paid" {% if status_filter == 'Paid' %}selected{% endif %}>✓ Paid</option>
+        <option value="Partial" {% if status_filter == 'Partial' %}selected{% endif %}>◐ Partial</option>
+        <option value="Pending" {% if status_filter == 'Pending' %}selected{% endif %}>⏳ Pending</option>
+        <option value="Overdue" {% if status_filter == 'Overdue' %}selected{% endif %}>⚠ Overdue</option>
+      </select>
+
+      <select name="type" class="form-select" style="width: auto;" onchange="this.form.submit()">
+        <option value="">All Fee Categories</option>
+        <option value="Tuition Fee" {% if fee_type_filter == 'Tuition Fee' %}selected{% endif %}>Tuition Fee</option>
+        <option value="Examination Fee" {% if fee_type_filter == 'Examination Fee' %}selected{% endif %}>Examination Fee</option>
+        <option value="Laboratory & Science Fee" {% if fee_type_filter == 'Laboratory & Science Fee' %}selected{% endif %}>Laboratory & Science Fee</option>
+        <option value="Transport & Bus Fee" {% if fee_type_filter == 'Transport & Bus Fee' %}selected{% endif %}>Transport Fee</option>
+      </select>
+
+      <button type="submit" class="btn btn-primary btn-sm">Filter</button>
+      {% if search_q or status_filter or fee_type_filter %}
+        <a href="{% url 'fees_list' %}" class="btn btn-outline btn-sm">Reset</a>
+      {% endif %}
+    </div>
+
+    <a href="{% url 'fee_create' %}" class="btn btn-primary btn-sm">+ Generate New Fee Invoice</a>
+  </form>
+</div>
+
+<!-- Invoices Data Table -->
+<div class="card" style="padding: 0; overflow: hidden;">
+  <div class="table-responsive">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Invoice #</th>
+          <th>Student</th>
+          <th>Fee Category & Term</th>
+          <th>Total (₹)</th>
+          <th>Paid (₹)</th>
+          <th>Balance (₹)</th>
+          <th>Due Date</th>
+          <th>Status</th>
+          <th style="text-align: right;">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for f in fees %}
+        <tr>
+          <td><strong>{{ f.invoice_no }}</strong></td>
+          <td>
+            <a href="{% url 'student_detail' f.student.pk %}" style="font-weight: 600;">
+              {{ f.student.full_name }}
+            </a>
+            <div style="font-size: 0.75rem; color: var(--text-muted);">{{ f.student.student_id }} • {{ f.student.classroom.name|default:"Unassigned" }}</div>
+          </td>
+          <td>
+            <div>{{ f.fee_type }}</div>
+            <div style="font-size: 0.75rem; color: var(--text-muted);">{{ f.term }}</div>
+          </td>
+          <td><strong>₹{{ f.amount_total|floatformat:2 }}</strong></td>
+          <td style="color: var(--success); font-weight: 600;">₹{{ f.amount_paid|floatformat:2 }}</td>
+          <td>
+            {% if f.balance_due > 0 %}
+              <strong style="color: var(--danger);">₹{{ f.balance_due|floatformat:2 }}</strong>
+            {% else %}
+              <span style="color: var(--text-muted);">₹0.00</span>
+            {% endif %}
+          </td>
+          <td>
+            <div>{{ f.due_date|date:"M d, Y" }}</div>
+            {% if f.is_overdue %}
+              <span style="font-size: 0.7rem; color: var(--danger); font-weight: 600;">Past Due!</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if f.payment_status == 'Paid' %}
+              <span class="badge badge-paid">✓ Paid</span>
+            {% elif f.payment_status == 'Partial' %}
+              <span class="badge badge-partial">◐ Partial</span>
+            {% elif f.payment_status == 'Overdue' %}
+              <span class="badge badge-overdue">⚠ Overdue</span>
+            {% else %}
+              <span class="badge badge-pending">⏳ Pending</span>
+            {% endif %}
+          </td>
+          <td style="text-align: right;">
+            <div style="display: inline-flex; gap: 0.35rem;">
+              {% if f.balance_due > 0 %}
+                <button type="button" class="btn btn-success btn-sm" onclick="openPaymentModal('{{ f.pk }}', '{{ f.invoice_no }}', '{{ f.student.full_name }}', '{{ f.balance_due }}')">
+                  💳 Pay
+                </button>
+              {% endif %}
+              <a href="{% url 'fee_receipt' f.pk %}" class="btn btn-outline btn-sm" title="View Official Receipt">
+                🧾 Receipt
+              </a>
+            </div>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="9" style="text-align: center; padding: 3rem; color: var(--text-muted);">
+            No fee invoices found.
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Modal for Payment Collection -->
+<div class="modal-backdrop" id="feePaymentModal">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <h3 style="margin-bottom: 0;">Record Fee Payment</h3>
+      <button type="button" class="modal-close" onclick="closeModal('feePaymentModal')">✕</button>
+    </div>
+    <form method="post" id="feePaymentForm" action="">
+      {% csrf_token %}
+      <div style="margin-bottom: 1.25rem; font-size: 0.9rem; background: var(--bg-muted); padding: 1rem; border-radius: var(--radius-md);">
+        <div>Invoice Number: <strong id="modalInvoiceNo">-</strong></div>
+        <div>Student Name: <strong id="modalStudentName">-</strong></div>
+        <div>Balance Due: <strong id="modalDueBalance" style="color: var(--danger);">-</strong></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Payment Amount (₹)</label>
+        <input type="number" step="0.01" name="pay_amount" id="modalPayAmount" class="form-control" required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Payment Mode</label>
+        <select name="payment_method" class="form-select">
+          <option value="UPI / Online">UPI / Online (GPay/PhonePe/Paytm)</option>
+          <option value="Credit/Debit Card">Credit / Debit Card</option>
+          <option value="Net Banking">Net Banking / IMPS</option>
+          <option value="Cash">Cash Counter</option>
+          <option value="Cheque / DD">Cheque / Demand Draft</option>
+        </select>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('feePaymentModal')">Cancel</button>
+        <button type="submit" class="btn btn-success">Confirm & Generate Receipt →</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Pagination -->
+{% if page_obj.has_other_pages %}
+<div class="pagination-wrapper">
+  <div style="font-size: 0.85rem; color: var(--text-secondary);">
+    Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+  </div>
+  <div class="pagination-pages">
+    {% if page_obj.has_previous %}
+      <a href="?page={{ page_obj.previous_page_number }}{% if search_q %}&q={{ search_q }}{% endif %}{% if status_filter %}&status={{ status_filter }}{% endif %}{% if fee_type_filter %}&type={{ fee_type_filter }}{% endif %}" class="page-btn">« Prev</a>
+    {% endif %}
+
+    {% for num in page_obj.paginator.page_range %}
+      {% if page_obj.number == num %}
+        <span class="page-btn active">{{ num }}</span>
+      {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+        <a href="?page={{ num }}{% if search_q %}&q={{ search_q }}{% endif %}{% if status_filter %}&status={{ status_filter }}{% endif %}{% if fee_type_filter %}&type={{ fee_type_filter }}{% endif %}" class="page-btn">{{ num }}</a>
+      {% endif %}
+    {% endfor %}
+
+    {% if page_obj.has_next %}
+      <a href="?page={{ page_obj.next_page_number }}{% if search_q %}&q={{ search_q }}{% endif %}{% if status_filter %}&status={{ status_filter }}{% endif %}{% if fee_type_filter %}&type={{ fee_type_filter }}{% endif %}" class="page-btn">Next »</a>
+    {% endif %}
+  </div>
+</div>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <circle cx="60" cy="60" r="60" fill="#e0e7ff"/>
+  <!-- Head & Hair -->
+  <path d="M35 50 C35 30 85 30 85 50 C85 55 80 75 60 75 C40 75 35 55 35 50 Z" fill="#fdba74"/>
+  <path d="M32 45 C32 25 88 20 88 45 C88 30 75 22 60 22 C45 22 32 30 32 45 Z" fill="#1e293b"/>
+  <!-- Eyes -->
+  <circle cx="48" cy="50" r="3.5" fill="#0f172a"/>
+  <circle cx="72" cy="50" r="3.5" fill="#0f172a"/>
+  <!-- Smile -->
+  <path d="M52 62 Q60 67 68 62" stroke="#9a3412" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <!-- Neck & Shirt -->
+  <rect x="52" y="72" width="16" height="14" fill="#fdba74"/>
+  <path d="M25 115 C25 90 40 82 60 82 C80 82 95 90 95 115 Z" fill="#3b82f6"/>
+  <!-- Collar -->
+  <polygon points="60,92 50,82 70,82" fill="#ffffff"/>
+</svg>

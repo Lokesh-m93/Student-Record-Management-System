@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <circle cx="60" cy="60" r="60" fill="#fce7f3"/>
+  <!-- Hair back -->
+  <path d="M28 45 C28 20 92 20 92 45 C92 75 90 95 86 100 C75 75 45 75 34 100 C30 95 28 75 28 45 Z" fill="#475569"/>
+  <!-- Head -->
+  <circle cx="60" cy="54" r="24" fill="#fed7aa"/>
+  <!-- Hair Front Bangs -->
+  <path d="M36 45 C45 32 75 32 84 45 C78 38 68 36 60 36 C52 36 42 38 36 45 Z" fill="#334155"/>
+  <!-- Eyes -->
+  <circle cx="51" cy="53" r="3.5" fill="#0f172a"/>
+  <circle cx="69" cy="53" r="3.5" fill="#0f172a"/>
+  <!-- Smile -->
+  <path d="M54 64 Q60 69 66 64" stroke="#c2410c" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <!-- Blush -->
+  <circle cx="46" cy="59" r="3" fill="#f43f5e" opacity="0.3"/>
+  <circle cx="74" cy="59" r="3" fill="#f43f5e" opacity="0.3"/>
+  <!-- Neck & Shirt -->
+  <rect x="53" y="74" width="14" height="12" fill="#fed7aa"/>
+  <path d="M25 115 C25 90 40 82 60 82 C80 82 95 90 95 115 Z" fill="#8b5cf6"/>
+  <!-- Collar -->
+  <circle cx="60" cy="90" r="4" fill="#ffffff"/>
+</svg>

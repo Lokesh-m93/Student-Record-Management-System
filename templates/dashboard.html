@@ -1,0 +1,196 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Dashboard | EduTrack{% endblock %}
+{% block page_title %}Administrative & Academic Dashboard{% endblock %}
+
+{% block content %}
+<!-- Top Metrics -->
+<div class="metrics-grid">
+  <div class="stat-card">
+    <div class="stat-icon-wrapper stat-icon-blue">👨‍🎓</div>
+    <div class="stat-content">
+      <div class="stat-label">Total Students</div>
+      <div class="stat-value">{{ total_students }}</div>
+      <div class="stat-trend trend-up">● {{ active_students }} Active in Session</div>
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon-wrapper stat-icon-purple">🏫</div>
+    <div class="stat-content">
+      <div class="stat-label">Classrooms</div>
+      <div class="stat-value">{{ total_classes }}</div>
+      <div class="stat-trend trend-up">● Across All Grades</div>
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon-wrapper stat-icon-green">💵</div>
+    <div class="stat-content">
+      <div class="stat-label">Fees Collected</div>
+      <div class="stat-value">₹{{ total_collected|floatformat:2 }}</div>
+      <div class="stat-trend trend-up">● Invoiced: ₹{{ total_invoiced|floatformat:2 }}</div>
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon-wrapper stat-icon-rose">⏳</div>
+    <div class="stat-content">
+      <div class="stat-label">Pending Dues</div>
+      <div class="stat-value">₹{{ pending_fees|floatformat:2 }}</div>
+      <div class="stat-trend trend-danger">● {{ overdue_count }} Overdue Accounts</div>
+    </div>
+  </div>
+</div>
+
+<!-- Quick Action Strip -->
+<div style="display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap;">
+  <a href="{% url 'student_create' %}" class="btn btn-primary">
+    <span>➕ Enroll New Student</span>
+  </a>
+  <a href="{% url 'fee_create' %}" class="btn btn-secondary">
+    <span>💳 Generate Fee Invoice</span>
+  </a>
+  <a href="{% url 'classroom_create' %}" class="btn btn-secondary">
+    <span>🏫 Create Class / Section</span>
+  </a>
+  <a href="{% url 'export_students_csv' %}" class="btn btn-outline">
+    <span>📥 Export All Data (CSV)</span>
+  </a>
+</div>
+
+<div style="display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem;">
+  <!-- Recent Students Table -->
+  <div class="card">
+    <div class="card-header">
+      <h3 class="card-title">👨‍🎓 Recently Enrolled Students</h3>
+      <a href="{% url 'student_list' %}" class="btn btn-outline btn-sm">View All Directory →</a>
+    </div>
+
+    <div class="table-responsive">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Student</th>
+            <th>Class / Roll</th>
+            <th>Contact / City</th>
+            <th>Fee Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for s in recent_students %}
+          <tr>
+            <td>
+              <div class="student-info-cell">
+                {% if s.photo %}
+                  <img src="{{ s.photo.url }}" alt="{{ s.full_name }}" class="student-avatar">
+                {% else %}
+                  <img src="{% if s.gender == 'Female' %}{% static 'images/student_avatar_female.svg' %}{% else %}{% static 'images/student_avatar_male.svg' %}{% endif %}" alt="{{ s.full_name }}" class="student-avatar">
+                {% endif %}
+                <div>
+                  <div class="student-name-text">{{ s.full_name }}</div>
+                  <div class="student-id-sub">{{ s.student_id }}</div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <strong>{{ s.classroom.name|default:"Unassigned" }}</strong>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">Roll #{{ s.roll_number }}</div>
+            </td>
+            <td>
+              <div>{{ s.phone|default:"-" }}</div>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">{{ s.city }}</div>
+            </td>
+            <td>
+              {% if s.overall_fee_status == 'Paid' %}
+                <span class="badge badge-paid">✓ Paid</span>
+              {% elif s.overall_fee_status == 'Partial' %}
+                <span class="badge badge-partial">◐ Partial</span>
+              {% elif s.overall_fee_status == 'Overdue' %}
+                <span class="badge badge-overdue">⚠ Overdue</span>
+              {% else %}
+                <span class="badge badge-pending">⏳ Pending</span>
+              {% endif %}
+            </td>
+            <td>
+              <div style="display: flex; gap: 0.35rem;">
+                <a href="{% url 'student_detail' s.pk %}" class="btn btn-outline btn-sm" title="View Full Profile">👁️</a>
+                <a href="{% url 'student_id_card' s.pk %}" class="btn btn-outline btn-sm" title="Generate ID Card">🪪</a>
+                <a href="{% url 'student_edit' s.pk %}" class="btn btn-outline btn-sm" title="Edit Record">✏️</a>
+              </div>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="5" style="text-align: center; padding: 2rem; color: var(--text-muted);">No student records found.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Right Side Column: Classroom Capacities & Recent Invoices -->
+  <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+    <!-- Classrooms Breakdown -->
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">🏫 Classroom Distribution</h3>
+        <a href="{% url 'classroom_list' %}" class="btn btn-outline btn-sm">Manage</a>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 1rem;">
+        {% for c in classrooms %}
+        <div>
+          <div style="display: flex; justify-content: space-between; font-size: 0.875rem; margin-bottom: 0.35rem;">
+            <strong>{{ c.name }}</strong>
+            <span style="color: var(--text-muted);">{{ c.student_count }} / {{ c.capacity }} Students</span>
+          </div>
+          <!-- Capacity Progress Bar -->
+          <div style="height: 6px; background: var(--bg-muted); border-radius: 999px; overflow: hidden;">
+            <div style="height: 100%; background: linear-gradient(90deg, #3b82f6, #6366f1); width: {% widthratio c.student_count c.capacity 100 %}%;"></div>
+          </div>
+        </div>
+        {% empty %}
+        <p style="color: var(--text-muted);">No classrooms configured.</p>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Recent Transactions -->
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">💳 Recent Invoices</h3>
+        <a href="{% url 'fees_list' %}" class="btn btn-outline btn-sm">View All</a>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+        {% for f in recent_transactions %}
+        <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 0.5rem; border-bottom: 1px dashed var(--border-light); font-size: 0.85rem;">
+          <div>
+            <div style="font-weight: 600;">{{ f.student.full_name }}</div>
+            <div style="font-size: 0.75rem; color: var(--text-muted);">{{ f.fee_type }} • {{ f.invoice_no }}</div>
+          </div>
+          <div style="text-align: right;">
+            <div style="font-weight: 700; color: var(--text-primary);">₹{{ f.amount_paid|floatformat:2 }}</div>
+            <div>
+              {% if f.payment_status == 'Paid' %}
+                <span class="badge badge-paid" style="font-size: 0.65rem;">Paid</span>
+              {% elif f.payment_status == 'Partial' %}
+                <span class="badge badge-partial" style="font-size: 0.65rem;">Partial</span>
+              {% else %}
+                <span class="badge badge-danger" style="font-size: 0.65rem;">{{ f.payment_status }}</span>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+        {% empty %}
+        <p style="color: var(--text-muted);">No recent invoices.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

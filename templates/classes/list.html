@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Classrooms & Grades | EduTrack{% endblock %}
+{% block page_title %}Classrooms & Academic Divisions{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+  <div>
+    <h2>Academic Classes & Sections</h2>
+    <p>Manage standard divisions, room allocations, lead faculty, and enrolled student rosters.</p>
+  </div>
+  <a href="{% url 'classroom_create' %}" class="btn btn-primary">
+    + Create New Class / Division
+  </a>
+</div>
+
+<div class="features-grid" style="margin-top: 1rem;">
+  {% for c in classrooms %}
+  <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+    <div>
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+        <div>
+          <h3 style="font-size: 1.3rem; margin-bottom: 0.2rem;">{{ c.name }}</h3>
+          <span style="font-size: 0.8rem; color: var(--primary); font-weight: 600;">{{ c.grade_level }} • Section {{ c.section }}</span>
+        </div>
+        <span class="badge badge-info">📍 {{ c.room_number }}</span>
+      </div>
+
+      <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.25rem;">
+        {{ c.description|default:"Standard academic division under prescribed school curriculum." }}
+      </p>
+
+      <div style="background: var(--bg-muted); padding: 0.85rem; border-radius: var(--radius-md); font-size: 0.85rem; margin-bottom: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem;">
+        <div style="display: flex; justify-content: space-between;">
+          <span style="color: var(--text-muted);">Class Teacher:</span>
+          <strong>{{ c.class_teacher }}</strong>
+        </div>
+        <div style="display: flex; justify-content: space-between;">
+          <span style="color: var(--text-muted);">Enrolled Count:</span>
+          <strong>{{ c.total_enrolled }} / {{ c.capacity }} Students</strong>
+        </div>
+      </div>
+
+      <!-- Capacity Bar -->
+      <div style="margin-bottom: 1.5rem;">
+        <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.25rem;">
+          <span>Class Capacity</span>
+          <span>{% widthratio c.total_enrolled c.capacity 100 %}% Filled</span>
+        </div>
+        <div style="height: 8px; background: var(--bg-muted); border-radius: 999px; overflow: hidden;">
+          <div style="height: 100%; background: linear-gradient(90deg, #3b82f6, #6366f1); width: {% widthratio c.total_enrolled c.capacity 100 %}%;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 0.5rem; border-top: 1px solid var(--border-light); padding-top: 1rem;">
+      <a href="{% url 'classroom_detail' c.pk %}" class="btn btn-primary btn-sm" style="flex: 1;">
+        View Roster ({{ c.total_enrolled }}) →
+      </a>
+      <a href="{% url 'student_list' %}?classroom={{ c.pk }}" class="btn btn-outline btn-sm" title="Filter in Directory">
+        🔍
+      </a>
+    </div>
+  </div>
+  {% empty %}
+  <div style="grid-column: 1 / -1; text-align: center; padding: 3rem; background: var(--bg-card); border-radius: var(--radius-lg);">
+    <p>No classrooms found.</p>
+    <a href="{% url 'classroom_create' %}" class="btn btn-primary">Create Your First Class</a>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

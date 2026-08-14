@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Student ID Card - {{ student.full_name }}{% endblock %}
+{% block page_title %}Digital Student ID Badge{% endblock %}
+
+{% block content %}
+<div class="no-print" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+  <div>
+    <h2>Official Student ID Badge</h2>
+    <p>Standard ISO-CR80 dual-sided printable student identification.</p>
+  </div>
+  <div style="display: flex; gap: 0.75rem;">
+    <button type="button" class="btn btn-primary" onclick="window.print()">
+      🖨️ Print / Save as PDF
+    </button>
+    <a href="{% url 'student_detail' student.pk %}" class="btn btn-outline">
+      ← Back to Profile
+    </a>
+  </div>
+</div>
+
+<div class="id-card-stage">
+  <!-- FRONT OF CARD -->
+  <div class="id-card-wrapper">
+    <!-- Header -->
+    <div class="id-card-header">
+      <div class="id-school-logo">
+        <div class="id-school-emblem">🎓</div>
+        <div class="id-school-title">EduTrack Global Academy</div>
+      </div>
+      <div class="id-school-sub">Academic Year {{ student.academic_year }}</div>
+    </div>
+
+    <!-- Photo & Name -->
+    <div class="id-photo-container">
+      <div class="id-photo-frame">
+        {% if student.photo %}
+          <img src="{{ student.photo.url }}" alt="{{ student.full_name }}" class="id-photo-img">
+        {% else %}
+          <img src="{% if student.gender == 'Female' %}{% static 'images/student_avatar_female.svg' %}{% else %}{% static 'images/student_avatar_male.svg' %}{% endif %}" alt="{{ student.full_name }}" class="id-photo-img">
+        {% endif %}
+      </div>
+      <div class="id-student-name">{{ student.full_name }}</div>
+      <div class="id-badge-role">STUDENT PASS</div>
+    </div>
+
+    <!-- Details -->
+    <div class="id-details-list">
+      <div class="id-row">
+        <span class="id-label">Student ID:</span>
+        <span class="id-val" style="color: #2563eb;">{{ student.student_id }}</span>
+      </div>
+      <div class="id-row">
+        <span class="id-label">Class & Section:</span>
+        <span class="id-val">{{ student.classroom.name|default:"Unassigned" }}</span>
+      </div>
+      <div class="id-row">
+        <span class="id-label">Roll Number:</span>
+        <span class="id-val">{{ student.roll_number }}</span>
+      </div>
+      <div class="id-row">
+        <span class="id-label">Date of Birth:</span>
+        <span class="id-val">{{ student.date_of_birth|date:"d M Y" }}</span>
+      </div>
+      <div class="id-row">
+        <span class="id-label">Blood Group:</span>
+        <span class="id-val" style="color: #dc2626; font-weight: 700;">🩸 {{ student.blood_group }}</span>
+      </div>
+    </div>
+
+    <!-- Footer with Barcode & Signature -->
+    <div class="id-card-footer">
+      <div class="id-barcode-mock">
+        <div class="barcode-lines">
+          <div class="barcode-bar" style="width: 2px;"></div>
+          <div class="barcode-bar" style="width: 4px;"></div>
+          <div class="barcode-bar" style="width: 1px;"></div>
+          <div class="barcode-bar" style="width: 3px;"></div>
+          <div class="barcode-bar" style="width: 2px;"></div>
+          <div class="barcode-bar" style="width: 4px;"></div>
+          <div class="barcode-bar" style="width: 2px;"></div>
+          <div class="barcode-bar" style="width: 1px;"></div>
+          <div class="barcode-bar" style="width: 3px;"></div>
+          <div class="barcode-bar" style="width: 2px;"></div>
+          <div class="barcode-bar" style="width: 4px;"></div>
+        </div>
+        <div class="barcode-num">{{ student.student_id }}</div>
+      </div>
+
+      <div class="id-signature-box">
+        <div class="id-sig-line">R. Anderson</div>
+        <div class="id-sig-label">Authorized Signatory</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BACK OF CARD -->
+  <div class="id-card-wrapper id-card-back">
+    <div class="id-card-header" style="background: #1e293b; padding-bottom: 0.75rem;">
+      <div style="font-size: 0.8rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;">
+        Card Terms & Emergency Contact
+      </div>
+    </div>
+
+    <div class="id-back-content">
+      <div>
+        <strong style="color: #0f172a; display: block; margin-bottom: 0.25rem;">Guardian & Emergency:</strong>
+        <div>{{ student.guardian_name }} ({{ student.guardian_relation }})</div>
+        <div>Emergency Phone: <strong>{{ student.guardian_phone }}</strong></div>
+      </div>
+
+      <div>
+        <strong style="color: #0f172a; display: block; margin-bottom: 0.25rem;">Residential Address:</strong>
+        <div style="font-size: 0.75rem; color: #64748b;">
+          {{ student.street_address }}<br>
+          {{ student.city }}, {{ student.state }} {{ student.postal_code }}
+        </div>
+      </div>
+
+      <ul class="id-back-terms">
+        <li>This card is non-transferable and must be presented upon request on school premises.</li>
+        <li>Loss of this card must be immediately reported to the Registrar Office.</li>
+        <li>Valid only for Academic Session 2025-2026.</li>
+      </ul>
+
+      <div class="id-qr-box">
+        <div class="qr-placeholder">
+          QR VERIFY
+        </div>
+        <div>
+          <div style="font-size: 0.75rem; font-weight: 700; color: #0f172a;">Scan for Verification</div>
+          <div style="font-size: 0.65rem; color: #64748b;">Portal ID: {{ student.student_id }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="id-card-footer" style="font-size: 0.65rem; color: #94a3b8; text-align: center; justify-content: center;">
+      If found, please return to: EduTrack Global Academy, Main Campus.
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Sign In | EduTrack System{% endblock %}
+{% block page_title %}Sign In to EduTrack{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <div class="auth-header">
+      <div style="display: flex; justify-content: center; margin-bottom: 1rem;">
+        <div class="logo-badge" style="width: 50px; height: 50px; font-size: 1.5rem;">
+          <img src="{% static 'images/logo.svg' %}" alt="EduTrack" style="width: 32px; height: 32px;">
+        </div>
+      </div>
+      <h2>Welcome Back</h2>
+      <p>Enter your institutional credentials to continue</p>
+    </div>
+
+    <form method="post" id="loginForm">
+      {% csrf_token %}
+      <input type="hidden" name="demo_role" id="id_demo_role" value="">
+
+      <div class="form-group">
+        <label class="form-label" for="id_username">Username or Staff ID</label>
+        <input type="text" name="username" id="id_username" class="form-control" placeholder="e.g. admin or teacher" required autofocus>
+      </div>
+
+      <div class="form-group">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
+          <label class="form-label" for="id_password" style="margin-bottom: 0;">Password</label>
+          <a href="#" style="font-size: 0.775rem; color: var(--primary);" onclick="alert('For demo accounts, please use the 1-click login buttons below.')">Forgot Password?</a>
+        </div>
+        <input type="password" name="password" id="id_password" class="form-control" placeholder="••••••••" required>
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem; padding: 0.75rem;">
+        Sign In to Portal →
+      </button>
+    </form>
+
+    <!-- Quick Demo Login Switcher -->
+    <div class="demo-credentials-box">
+      <div style="font-size: 0.8rem; font-weight: 600; color: var(--text-primary); text-align: center;">
+        ⚡ Instant 1-Click Demo Logins
+      </div>
+      <div class="demo-buttons-grid">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="fillDemoCredentials('admin')">
+          🛡️ Admin
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="fillDemoCredentials('teacher')">
+          👩‍🏫 Teacher
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="fillDemoCredentials('student')">
+          👨‍🎓 Student
+        </button>
+      </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 1.5rem; font-size: 0.875rem;">
+      Don't have an account yet? <a href="{% url 'register' %}" style="font-weight: 600;">Create Account</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

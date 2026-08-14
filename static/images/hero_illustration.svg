@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0.05"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f8fafc"/>
+    </linearGradient>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="12" stdDeviation="15" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+
+  <!-- Background decorative elements -->
+  <circle cx="480" cy="100" r="80" fill="url(#bgGrad)"/>
+  <circle cx="100" cy="350" r="110" fill="url(#bgGrad)"/>
+
+  <!-- Main Dashboard Preview Card -->
+  <rect x="80" y="60" width="440" height="300" rx="16" fill="url(#cardGrad)" filter="url(#softShadow)" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Card Top Navigation Bar -->
+  <rect x="80" y="60" width="440" height="40" rx="16" fill="#1e293b"/>
+  <circle cx="105" cy="80" r="5" fill="#ef4444"/>
+  <circle cx="120" cy="80" r="5" fill="#f59e0b"/>
+  <circle cx="135" cy="80" r="5" fill="#10b981"/>
+  <rect x="170" y="72" width="160" height="16" rx="8" fill="#334155"/>
+
+  <!-- Metric Mini Widgets -->
+  <rect x="105" y="115" width="115" height="55" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+  <circle cx="125" cy="142" r="12" fill="#3b82f6"/>
+  <rect x="145" y="130" width="55" height="8" rx="4" fill="#93c5fd"/>
+  <rect x="145" y="145" width="40" height="10" rx="4" fill="#1e40af"/>
+
+  <rect x="235" y="115" width="115" height="55" rx="8" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <circle cx="255" cy="142" r="12" fill="#10b981"/>
+  <rect x="275" y="130" width="55" height="8" rx="4" fill="#6ee7b7"/>
+  <rect x="275" y="145" width="40" height="10" rx="4" fill="#065f46"/>
+
+  <rect x="365" y="115" width="130" height="55" rx="8" fill="#fffbeb" stroke="#fde68a"/>
+  <circle cx="385" cy="142" r="12" fill="#f59e0b"/>
+  <rect x="405" y="130" width="60" height="8" rx="4" fill="#fcd34d"/>
+  <rect x="405" y="145" width="45" height="10" rx="4" fill="#92400e"/>
+
+  <!-- Student Record Rows -->
+  <rect x="105" y="185" width="390" height="38" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <circle cx="125" cy="204" r="11" fill="#cbd5e1"/>
+  <rect x="145" y="196" width="90" height="8" rx="4" fill="#334155"/>
+  <rect x="145" y="208" width="60" height="6" rx="3" fill="#94a3b8"/>
+  <rect x="265" y="200" width="55" height="10" rx="4" fill="#e2e8f0"/>
+  <rect x="345" y="197" width="50" height="16" rx="8" fill="#d1fae5"/>
+  <rect x="430" y="197" width="45" height="16" rx="4" fill="#3b82f6"/>
+
+  <rect x="105" y="232" width="390" height="38" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+  <circle cx="125" cy="251" r="11" fill="#93c5fd"/>
+  <rect x="145" y="243" width="110" height="8" rx="4" fill="#334155"/>
+  <rect x="145" y="255" width="70" height="6" rx="3" fill="#94a3b8"/>
+  <rect x="265" y="247" width="55" height="10" rx="4" fill="#e2e8f0"/>
+  <rect x="345" y="244" width="50" height="16" rx="8" fill="#fef3c7"/>
+  <rect x="430" y="244" width="45" height="16" rx="4" fill="#3b82f6"/>
+
+  <rect x="105" y="279" width="390" height="38" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <circle cx="125" cy="298" r="11" fill="#fed7aa"/>
+  <rect x="145" y="290" width="85" height="8" rx="4" fill="#334155"/>
+  <rect x="145" y="302" width="50" height="6" rx="3" fill="#94a3b8"/>
+  <rect x="265" y="294" width="55" height="10" rx="4" fill="#e2e8f0"/>
+  <rect x="345" y="291" width="50" height="16" rx="8" fill="#d1fae5"/>
+  <rect x="430" y="291" width="45" height="16" rx="4" fill="#3b82f6"/>
+
+  <!-- Floating Digital ID Card Widget Badge -->
+  <g filter="url(#softShadow)" transform="translate(370, 240) rotate(-6)">
+    <rect x="0" y="0" width="160" height="190" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="2"/>
+    <rect x="0" y="0" width="160" height="40" rx="10" fill="#1e3a8a"/>
+    <circle cx="20" cy="20" r="8" fill="#3b82f6"/>
+    <rect x="36" y="16" width="80" height="8" rx="4" fill="#ffffff"/>
+    <circle cx="80" cy="75" r="24" fill="#e0e7ff" stroke="#3b82f6" stroke-width="2"/>
+    <rect x="45" y="110" width="70" height="8" rx="4" fill="#1e293b"/>
+    <rect x="55" y="123" width="50" height="6" rx="3" fill="#64748b"/>
+    <rect x="20" y="140" width="120" height="20" rx="4" fill="#f1f5f9"/>
+    <rect x="30" y="146" width="100" height="8" rx="2" fill="#334155"/>
+    <rect x="50" y="168" width="60" height="10" rx="5" fill="#10b981"/>
+  </g>
+</svg>

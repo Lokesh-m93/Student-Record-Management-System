@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ title }} | EduTrack{% endblock %}
+{% block page_title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 680px; margin: 0 auto;">
+  <div class="card-header">
+    <h2 class="card-title">{{ title }}</h2>
+    <a href="{% url 'classroom_list' %}" class="btn btn-outline btn-sm">Cancel</a>
+  </div>
+
+  <form method="post">
+    {% csrf_token %}
+
+    <div class="form-group">
+      <label class="form-label" for="{{ form.name.id_for_label }}">Class / Division Name *</label>
+      {{ form.name }}
+      {% if form.name.errors %}<div style="color: var(--danger); font-size: 0.75rem;">{{ form.name.errors }}</div>{% endif %}
+    </div>
+
+    <div class="form-grid-2">
+      <div class="form-group">
+        <label class="form-label" for="{{ form.grade_level.id_for_label }}">Grade Level *</label>
+        {{ form.grade_level }}
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="{{ form.section.id_for_label }}">Section Code *</label>
+        {{ form.section }}
+      </div>
+    </div>
+
+    <div class="form-grid-2">
+      <div class="form-group">
+        <label class="form-label" for="{{ form.class_teacher.id_for_label }}">Assigned Class Teacher *</label>
+        {{ form.class_teacher }}
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="{{ form.room_number.id_for_label }}">Room / Lab Number</label>
+        {{ form.room_number }}
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="{{ form.capacity.id_for_label }}">Student Seating Capacity</label>
+      {{ form.capacity }}
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="{{ form.description.id_for_label }}">Curriculum / Description</label>
+      {{ form.description }}
+    </div>
+
+    <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+      <a href="{% url 'classroom_list' %}" class="btn btn-secondary">Cancel</a>
+      <button type="submit" class="btn btn-primary btn-lg">Create Class Room →</button>
+    </div>
+  </form>
+</div>
+{% endblock %}
